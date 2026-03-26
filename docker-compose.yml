@@ -1,0 +1,29 @@
+version: '3.8'
+services:
+  # Cấu hình Database PostgreSQL
+  postgres-db:
+    image: postgres:15
+    container_name: ecommerce-postgres
+    ports:
+      - "5432:5432"
+    environment:
+      - POSTGRES_DB=ecommerce_db
+      - POSTGRES_USER=admin
+      - POSTGRES_PASSWORD=password
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  # Cấu hình RabbitMQ cho tính năng Real-time Chat
+  rabbitmq:
+    image: rabbitmq:3-management
+    container_name: ecommerce-rabbitmq
+    ports:
+      - "5672:5672"   # Cổng kết nối chính
+      - "15672:15672" # Cổng giao diện quản lý (Web UI)
+      - "61613:61613" # Cổng cho giao thức STOMP (Chat)
+    environment:
+      - RABBITMQ_DEFAULT_USER=guest
+      - RABBITMQ_DEFAULT_PASS=guest
+
+volumes:
+  postgres_data:

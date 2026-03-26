@@ -1,0 +1,33 @@
+server:
+  port: 8080
+
+spring:
+  # 1. Cấu hình kết nối PostgreSQL
+  datasource:
+    url: jdbc:postgresql://localhost:5432/ecommerce_db
+    username: admin
+    password: password
+    driver-class-name: org.postgresql.Driver
+
+  # 2. Cấu hình JPA / Hibernate
+  jpa:
+    hibernate:
+      ddl-auto: update  # Tự động tạo/cập nhật bảng trong DB dựa trên code Entity
+    show-sql: true      # In câu lệnh SQL ra console để dễ debug
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true # Format câu lệnh SQL cho dễ nhìn
+
+  # 3. Cấu hình RabbitMQ (Dành cho Real-time Chat)
+  rabbitmq:
+    host: localhost
+    port: 5672
+    username: guest
+    password: guest
+
+# (Tùy chọn) Cấu hình log để dễ theo dõi lỗi
+logging:
+  level:
+    org.springframework.web: INFO
+    org.hibernate.SQL: DEBUG
